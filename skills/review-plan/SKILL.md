@@ -14,9 +14,9 @@ Find the plan, its design doc and its ticket file. For a ticket that is
 `find ~/Developer/repos/pipes/plans -maxdepth 2 -name 'ID-<n>*'`. An older single-file ticket has the plan, design and
 ticket in one file. Note which worktree and branch the plan uses, if any already exist.
 
-## Step 2: Review with a fresh Fable agent
+## Step 2: Review with a fresh Opus agent
 
-Start a **new** agent for every round: `Agent` with `model: "fable"`, `subagent_type: "general-purpose"`. Never
+Start a **new** agent for every round: `Agent` with `model: "opus"`, `subagent_type: "general-purpose"`. Never
 continue a previous reviewer with SendMessage: it has seen the earlier version.
 
 Brief it with the paths only, not your opinion of the plan:
@@ -79,7 +79,7 @@ sibling worktree resets and the agent ends up working on `dev`.
 
 | Mistake | Instead |
 | --- | --- |
-| Reviewing the plan yourself instead of a fresh agent | The writer can't see the gaps; always a new Fable agent. |
+| Reviewing the plan yourself instead of a fresh agent | The writer can't see the gaps; always a new Opus agent. |
 | Telling the reviewer "I think it's ready, confirm" | Paths and questions only. |
 | Reusing the reviewer for round two | A new agent each round. |
 | Inventing an answer to a gap that needs a decision | Ask Diego, log it in the design doc. |
