@@ -1,6 +1,6 @@
 ---
 name: release-checklist
-description: Use when Diego Ramirez asks for a Pipes release file or release checklist, the to-dos before merge, after merge, before deploy or after deploy of a release PR into main, says a release PR is merged or deployed, asks to run or resume the pre-flight or post-deploy checks of a release, asks to do the pending plan tasks of the tickets a release ships, or asks what's left in a release plan.
+description: Use after a Pipes release PR is created to track pre and post deploy steps.
 ---
 
 # Release checklist
@@ -17,21 +17,6 @@ is left. The generic release checks (CI, pre-flight, host health, Lambdas) sit a
 Not collected: plan tasks that don't depend on this release (a later phase of the ticket, unrelated ideas), and
 problems found along the way that aren't a shipped ticket's work. Those go into the right ticket's plan or a new
 ticket, with one pointer line here.
-
-## Ground rules
-
-- **Read-only unless Diego says go.** Reads: `nectar-db-reader` (`prod-pipes`, `prod-batch-service`, …), `tsh ssh`,
-  the AWS CLI (two or three calls at a time, never a burst), Playwright on the admin. Never `psql`, `.env` or `.env.db`;
-  on a host, drop lines matching `SecretString|PASSWORD|SECRET` before printing.
-- **Merging and deploying** are Diego's. The agent deploys only when Diego explicitly says to deploy, and only after
-  the pre-flight below.
-- **Hosts:** `tsh ssh ec2-user@pipes-prod` (checkout `/var/datasource_pipelines`, cron logs
-  `/var/log/iderive/cron_logs/`, Python `.venv/bin/python`) and `tsh ssh ubuntu@batch-service`. If `tsh` has expired,
-  stop and ask Diego to log in; never plain `ssh`.
-- **Lambdas:** the prod stacks are `pipes-stack` and `pipes-stack-large`. Find the function names with
-  `aws cloudformation describe-stack-resources --stack-name <stack> --query "StackResources[?ResourceType=='AWS::Lambda::Function'].PhysicalResourceId"`,
-  then `aws lambda get-function-configuration --function-name <name> --query '[State,LastUpdateStatus,LastModified,Environment.Variables.DEBUG_MODE]'`.
-- **Report only what fails or needs Diego.** A harmless quirk that predates the release stays out of the file.
 
 ## Step 1: Gather the facts
 
