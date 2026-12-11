@@ -7,7 +7,7 @@ description: Use when Diego Ramirez says to start working on, start preparing, p
 
 Turns a ClickUp ticket into its plan directory and runs the design phase: the investigation for a bug, the
 brainstorming for a feature. It ends when the design doc is agreed. Writing the implementation plan is the next
-skill, `write-ticket-plan`, and only on Diego's go.
+skill, `plan-write`, and only on Diego's go.
 
 The layout and the ClickUp status rules are in `~/Developer/repos/pipes/CLAUDE.md` ("Plans", "ClickUp tickets").
 `PLANS` below is `~/Developer/repos/pipes/plans`.
@@ -146,7 +146,7 @@ Keep the design to what the ticket asks. Name a related improvement once under `
 ## Step 6: End of design
 
 When Diego agrees the design is complete, update `## Status` with the date and "Design agreed; next: write the
-plan", then stop. Tell him the next step is `write-ticket-plan`. Don't write the plan or touch code until he says
+plan", then stop. Tell him the next step is `plan-write`. Don't write the plan or touch code until he says
 so.
 
 ## Common mistakes
