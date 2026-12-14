@@ -8,6 +8,6 @@ ThinkNectar profile overlay repository, cloned automatically to `~/Developer/dot
 - `git/` — ThinkNectar Git author identity (`diegoramirez@thinknectar.com`).
 - `ssh/` — ThinkNectar SSH hosts (`github.com`, `pipes-dev`, `pipes-prod`, `pipes-demo`, `pulse`, `batch-service`, `airflow`).
 - `vscode/` — Clean ThinkNectar VS Code overlay (`claudeCode.*`, Airflow `cSpell.userWords`, `anthropic.claude-code`).
-- `claude/` — ThinkNectar `CLAUDE.md` (`nectar_db` rule), `settings.json` (`PreToolUse` Co-Authored-By hook, subagent env vars, plugins, effort levels).
+- `claude/` — ThinkNectar `CLAUDE.md` (`nectar-db-reader` rule), `settings.json` (`PreToolUse` Co-Authored-By hook, subagent env vars, plugins, effort levels).
 - `t3/` — ThinkNectar T3 Code `claudeAgent` provider configuration.
 - `skills/` — ThinkNectar skills (`my-tickets`, `my-tickets-priority`, `pipes-standup-report`, `release-checklist`, `review-teammate-pr`, `ticket-kickoff`, `wrap-up`).

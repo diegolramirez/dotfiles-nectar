@@ -1,4 +1,4 @@
-## Database reads: nectar_db only
+## Database reads: nectar-db-reader only
 
 Never read `.env`, `.env.db` or other credential files.
 Ad hoc database read queries (Pipes, Batch Service, Redshift etc.) go through the `nectar-db-reader` MCP server only.
