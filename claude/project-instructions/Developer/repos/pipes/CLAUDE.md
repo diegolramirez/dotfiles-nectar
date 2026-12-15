@@ -80,6 +80,25 @@ plans/
      every time a plan moves between `todo/`, `wip/` and `done/`.
   5. **Never commit plan files.** Before every commit, run `git status --short` and confirm it lists no
      `plans/` path. Stage files by explicit path, never `git add -A` or `git add .`.
+- **Local stack run before any pipes-dev deploy.** Every plan whose change touches a run's request, download or load
+  path (`connectors/`, `lambda_handler.py`, the Lambda worker, `batch_service/worker.py`) has a task that runs the
+  change end to end on the local stack, after the tests and before the PR into `dev` and any pipes-dev deploy. It is
+  one real run, not the CI-only `-m end_to_end` suite (repo README "Local Docker" and the single-run dispatch).
+  1. Rebuild the services the run uses from the worktree, e.g. `docker compose --profile worker up -d --build worker`
+     (add `--profile django` / `--profile batch_service` as needed). Never `docker compose down -v`: the DB volume is
+     shared by every worktree. If the local DB is at a sibling branch's migration, ask Diego.
+  2. Create the run through the app (Django admin action or `ScheduleRunsService.create_runs_from_schedule()`); no raw
+     SQL, no schedule-time edits to make cron pick it up. Pick a schedule whose credential works locally.
+  3. Dispatch only that run, one step at a time (REQUEST, DOWNLOAD, LOAD), never a whole tick:
+     `LAMBDA_TARGET=local uv run python -m dispatch_lambda_workers --run-id <id>` (compose worker) or
+     `LAMBDA_TARGET=local-python …`. It calls the real APIs and writes to the local DB and `id_raw_dev`: say so first.
+  4. Check the result read-only (`nectar-db-reader`, connection `local-pipes`): final run status, each worker's result,
+     rows in the file vs rows loaded, `memory_peak_mb` when memory matters. Record the run ids and results in the
+     plan's `## Status` and Log, plus any local state changed (schedules toggled, runs left RUNNING, containers now on
+     the branch).
+  The local runner doesn't enforce the Lambda memory limit: for a memory fix, record the peak on a large report.
+  A deploy-only or infra-only change needs no local run: the plan says so and why. Skipping it for a run-path change
+  needs Diego's OK, recorded in `## Status`.
 - **Scripts in a plan directory must not assume their depth.** Find the repo root by walking up to
   `pyproject.toml`, not by counting `os.path.dirname()` calls, so the directory can move between
   states. Run them with `PYTHONDONTWRITEBYTECODE=1` (and pytest with `-p no:cacheprovider`) so no

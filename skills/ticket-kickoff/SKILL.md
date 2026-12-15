@@ -96,6 +96,12 @@ Updated <YYYY-MM-DD>. Next: <first question or investigation step>.
 
 ## Spec
 
+## Verify
+
+- Local stack run (pipes/CLAUDE.md `## Plans`): <which schedule/report, what it proves> or <not needed: reason>.
+- Dev check after the deploy: <query or check>.
+- Prod check after the release: <query or check>.
+
 ## Open questions
 ```
 
@@ -170,6 +176,8 @@ behind). Read prod and dev data only through the `nectar-db-reader` MCP server, 
 Keep the design to what the ticket asks. Name a related improvement once under `## Open questions`, don't design it.
 
 ## Step 6: End of design
+
+`## Verify` names the local stack run or why it isn't needed; Diego approves it with the design.
 
 When Diego agrees the design is complete, update `## Status` with the date and "Design agreed; next: write the
 plan", then stop. Tell him the next step is `plan-write`. Don't write the plan or touch code until he says
