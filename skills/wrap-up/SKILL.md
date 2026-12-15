@@ -27,6 +27,9 @@ The files this session worked from. Usually one, sometimes two (a ticket plan an
 `plans/` is `~/Developer/repos/pipes/plans`. If the session touched several tickets and it is unclear which ones
 to cover, ask.
 
+Each ticket also has a timesheet next to its status file: `ID-<n>_timesheet.md` (older single-file tickets:
+`<TICKET>_timesheet.md`). Releases and hotfix directories have none.
+
 ## Step 2: Stop (wrap-up only)
 
 Start nothing new. For each running background agent or command:
@@ -82,7 +85,33 @@ Updated <YYYY-MM-DD HH:MM>.
 Also tick the `- [ ]` boxes of tasks that are done, and delete items the session showed to be stale or out of
 scope. "Left" names concrete actions ("run the dry run of X on pipes-dev"), not topics ("testing").
 
-## Step 5: Reply
+## Step 5: Close the timesheet row (wrap-up only)
+
+For each ticket covered. Load `select:mcp__clickup__clickup_get_user,mcp__clickup__clickup_add_time_entry`.
+
+All timesheet times are UTC.
+
+1. End time: `clickup_get_user` `current_time_utc`, never the Mac clock.
+2. This session's row is the last one with a Start and no End. Fill End (with its date when the session crossed
+   midnight UTC), Duration, and Work: one line on what the session did, the same as the `### Log` line.
+   - No open row (session started before the timesheet existed, or the file is missing): create the file from the
+     `ticket-kickoff` template and ask Diego for the start time (UTC).
+   - Older open rows (sessions closed without a wrap-up): ask Diego for their end times (UTC).
+3. The row is the full session, start to wrap-up. Parallel sessions on other tickets overlap it on purpose: each
+   ticket gets its own full time.
+4. Show Diego the rows to post. He checks or corrects the times (idle time); post only on his OK, one
+   `clickup_add_time_entry` per row: `task_id` `ID-<n>`, `description` the Work line, `start` and `end_time` as
+   `YYYY-MM-DD HH:MM`.
+   - The tool takes no zone and reads those times in the ClickUp account's timezone (tested 2026-12-15: `08:00`
+     sent with account timezone Europe/Paris was stored as 07:00 UTC). Call `clickup_get_user` now
+     and convert the row's UTC times to its `timezone` (the offset on those dates, so DST is handled); don't reuse
+     an offset from earlier.
+   - Check the returned entry's `start` (epoch ms) equals the row's UTC start. If it doesn't, tell Diego and stop
+     posting. Never post a test entry to find out how times are read.
+   - Write the returned entry id in the row's ClickUp entry column.
+5. A row that already has an entry id is posted: never post it again. To correct one, say so and ask.
+
+## Step 6: Reply
 
 **Status mode:** the "Left, in order" list and the "Resume here" line, plus anything Diego has to do himself. Nothing
 more.
@@ -94,6 +123,7 @@ Resume <ticket ID-<n> (<url>) | release #<pr> | <work name>>: <one line on what 
 
 Read first, in full: <repo>/CLAUDE.md, ~/Developer/repos/pipes/CLAUDE.md, then <status file, absolute path> from ## Status, then <other files the next steps need, absolute paths>.
 Worktree: <path> on branch <name>. PR: <url> (<state>).   <omit what doesn't exist>
+First: append a row to <timesheet, absolute path> with today's UTC date and the Start from clickup_get_user's current_time_utc (End empty; the next wrap-up closes and posts it).   <ticket work only>
 Before acting, check: <the one to three live facts the next step depends on, e.g. PR checks green, branch deployed on pipes-dev>.
 Next steps:
 1. <from "Left, in order">
@@ -114,3 +144,6 @@ The prompt points to the files instead of repeating them. Use absolute paths.
 | Committing or pushing as part of the wrap-up | List it as left, unless Diego asked. |
 | Pasting the plan's content into the resume prompt | Point at the files. |
 | Answering "what's left" from the chat instead of the file | Update the file, then answer from it. |
+| Posting time entries without Diego's OK | Show the rows first; he corrects idle time. |
+| Posting a row that already has an entry id | It is posted; ask before correcting it. |
+| Using the ClickUp timer | Manual entries from the timesheet only. |

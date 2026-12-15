@@ -15,7 +15,7 @@ The layout and the ClickUp status rules are in `~/Developer/repos/pipes/CLAUDE.m
 ## Step 1: Read the ticket
 
 Load the tools with ToolSearch:
-`select:mcp__clickup__clickup_get_task,mcp__clickup__clickup_get_task_comments,mcp__clickup__clickup_update_task`
+`select:mcp__clickup__clickup_get_task,mcp__clickup__clickup_get_task_comments,mcp__clickup__clickup_update_task,mcp__clickup__clickup_get_user`
 
 - `clickup_get_task` with the custom id (`ID-<n>`), `include: ["description", "linked_tasks", "dependencies"]`,
   `expand_statuses: true`. Keep its
@@ -41,7 +41,7 @@ find ~/Developer/repos/pipes/plans -maxdepth 2 -name 'ID-<n>*'
     (`grep -rn "plans/todo/ID-<n>" ~/Developer/repos/pipes/plans`), then Step 3.
 
   Tell Diego which files you are using.
-- **Nothing exists:** create the directory with the three files below. Use `wip/` when Diego says to start working
+- **Nothing exists:** create the directory with the four files below. Use `wip/` when Diego says to start working
   on the ticket; use `todo/` when he only asks to prepare it for later.
 
 ```text
@@ -49,6 +49,7 @@ PLANS/<state>/ID-<n>/
   ID-<n>_ticket.md
   ID-<n>_design.md
   ID-<n>_plan.md
+  ID-<n>_timesheet.md
 ```
 
 **`ID-<n>_ticket.md`** holds what ClickUp says, copied, not summarised:
@@ -101,12 +102,37 @@ Updated <YYYY-MM-DD>. Next: <first question or investigation step>.
 **`ID-<n>_plan.md`**: only the title, the links to the two other files, and `Not written yet: waiting for the
 design.` The `## Status` section moves here once the plan exists.
 
+**`ID-<n>_timesheet.md`**: one row per working session on the ticket. `wrap-up` closes the row and posts it to
+ClickUp as a manual time entry.
+
+```markdown
+# ID-<n> timesheet: <ticket name>
+
+Ticket: [ID-<n>_ticket.md](ID-<n>_ticket.md) · Plan: [ID-<n>_plan.md](ID-<n>_plan.md)
+
+All times are UTC. `wrap-up` fills End, Duration and Work, and posts each row on Diego's OK.
+
+| Date | Start (UTC) | End (UTC) | Duration | Work | ClickUp entry |
+| --- | --- | --- | --- | --- | --- |
+```
+
+### Open the session's timesheet row
+
+Every kickoff opens a row, whether the directory is new or reused:
+
+1. Take the time from `clickup_get_user` (`current_time_utc`), never the Mac clock. Every timesheet time is UTC.
+2. A directory without a timesheet (made before this step existed) gets one now from the template. An older
+   single-file ticket gets `<TICKET>_timesheet.md` next to its main file.
+3. If a row has a Start and no End (a session that closed without a wrap-up), ask Diego for its end time (UTC) and
+   fill it in before adding yours. Don't post it; `wrap-up` does that.
+4. Append `| <YYYY-MM-DD> | <HH:MM> |  |  |  |  |`, the UTC date and time.
+
 ## Step 3: ClickUp status
 
 Moving into `wip/` means work started: set the ticket to `in progress - nectar` with `clickup_update_task`. Skip it
 if the ticket already has that status or a later one (`under review - nectar`, `deploying`, `completed`), and say so.
-A ticket kept in `todo/` keeps its status. Write nothing else in ClickUp (no comment, no description edit) unless
-Diego asks.
+A ticket kept in `todo/` keeps its status. Write nothing else in ClickUp (no comment, no description edit, no time
+entry: `wrap-up` posts those) unless Diego asks.
 
 ## Step 4: Check for colliding work
 
@@ -162,3 +188,5 @@ so.
 | Proposing a fix before the root cause is shown | Investigation first, with evidence. |
 | Commenting on the ticket or creating follow-up tickets unasked | Only the status change in Step 3. |
 | Creating a worktree now | The plan's Task 0 creates it. Only create one now if Diego asks. |
+| Starting the ClickUp timer | The timesheet row is the record; the account has one timer and parallel tickets would fight over it. |
+| Stamping the row with the Mac clock or local time | `clickup_get_user` `current_time_utc`; the timesheet is UTC. |
