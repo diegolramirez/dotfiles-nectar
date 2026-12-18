@@ -30,8 +30,16 @@ own `CLAUDE.md` and the personal one in its repo folder (e.g. `~/Developer/repos
   ```bash
   cd ~/Developer/repos/<repo>
   git fetch origin
-  git worktree add -b ID-<n>-<slug> ID-<n>-<slug> origin/<base>   # base: dev where it exists, else main
+  git worktree add -b ID-<n>-<slug> ID-<n>-<slug> origin/<base>
   ```
+  `<base>` is the branch the repo's feature PRs merge into (checked 2026-12-18; the T3 project of each repo is
+  set to that worktree):
+
+  | Repo | Base |
+  | --- | --- |
+  | `datasource_pipelines` | `dev` (released to `main` by a release PR) |
+  | `iDerive_DBT_Core_Template` | `dev` (flows `dev` → `uat` → `main`; only hotfixes go to `main`) |
+  | `airflow-dags`, `python_scripts`, `dbt_iderive`, `nectar-db-reader-mcp` | `main` |
 - **Each worktree has its own virtual env** (`uv sync`, with the groups the repo's instructions name). Never
   symlink `.venv` between worktrees.
 - **Never use T3 Code's own "new worktree" option** (it creates them in `~/.t3/worktrees/`): those worktrees don't
