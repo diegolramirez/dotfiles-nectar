@@ -9,7 +9,7 @@ Turns a ClickUp ticket into its plan directory and runs the design phase: the in
 brainstorming for a feature. It ends when the design doc is agreed. Writing the implementation plan is the next
 skill, `plan-write`, and only on Diego's go.
 
-The layout and the ClickUp status rules are in `~/Developer/repos/datasource_pipelines/CLAUDE.md` ("Plans", "ClickUp tickets").
+The layout and the ClickUp status rules are in `~/Developer/repos/datasource_pipelines/CLAUDE.md` ("Tickets and plans", "ClickUp").
 `PLANS` below is `~/Developer/plans`.
 
 ## Step 1: Read the ticket
@@ -98,7 +98,7 @@ Updated <YYYY-MM-DD>. Next: <first question or investigation step>.
 
 ## Verify
 
-- Local stack run (pipes/CLAUDE.md `## Plans`): <which schedule/report, what it proves> or <not needed: reason>.
+- Local stack run (`~/Developer/repos/datasource_pipelines/CLAUDE.md`, "Local stack run"): <which schedule/report, what it proves> or <not needed: reason>.
 - Dev check after the deploy: <query or check>.
 - Prod check after the release: <query or check>.
 
