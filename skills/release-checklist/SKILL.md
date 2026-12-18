@@ -20,7 +20,7 @@ ticket, with one pointer line here.
 
 ## Step 1: Gather the facts
 
-Release PR `<pr>` (from `gh pr list --base main --state open` if not given). In `~/Developer/repos/pipes/datasource_pipelines`:
+Release PR `<pr>` (from `gh pr list --base main --state open` if not given). In `~/Developer/repos/datasource_pipelines/dev`:
 
 1. `git fetch origin`, then `gh pr view <pr> --json number,title,headRefName,baseRefName,state,mergeable,statusCheckRollup,reviewDecision,autoMergeRequest,body,files`.
 2. What prod runs now: `tsh ssh ec2-user@pipes-prod 'git -C /var/datasource_pipelines rev-parse --short HEAD'`, and the
@@ -42,7 +42,7 @@ Release PR `<pr>` (from `gh pr list --base main --state open` if not given). In 
 
 4. **The tickets' open tasks.** For each dev PR in the release:
    - Its ticket (`ID-<n>` from the PR title or body; `clickup_get_task` for status and owner) and its plan
-     (`find ~/Developer/repos/pipes/plans -maxdepth 2 -name 'ID-<n>*'`; in a three-file directory, `_plan.md` and its
+     (`find ~/Developer/plans -maxdepth 2 -name 'ID-<n>*'`; in a three-file directory, `_plan.md` and its
      `## Status`).
    - Read the whole plan and list every open item (`- [ ]`, the Status section's "Left", any "after the deploy",
      "post-release", "on prod" or runbook step). Keep the ones that wait on this release; for each, note its phase
@@ -54,7 +54,7 @@ Release PR `<pr>` (from `gh pr list --base main --state open` if not given). In 
 
 ## Step 2: Create the file
 
-`~/Developer/repos/pipes/plans/wip/RELEASE_<pr>_<YYYYMMDD>/RELEASE_<pr>_<YYYYMMDD>.md`. Artifacts (baselines, query
+`~/Developer/plans/wip/RELEASE_<pr>_<YYYYMMDD>/RELEASE_<pr>_<YYYYMMDD>.md`. Artifacts (baselines, query
 outputs, schedule id lists, backfill results) go in the same directory, prefixed `RELEASE_<pr>_`. If the file exists,
 update it instead.
 

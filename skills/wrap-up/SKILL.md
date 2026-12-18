@@ -24,7 +24,7 @@ The files this session worked from. Usually one, sometimes two (a ticket plan an
 | Release | `plans/<state>/RELEASE_<pr>_<date>.md` | its checklist and status section |
 | Hotfix or other cross-ticket work | the directory's main file | its status section |
 
-`plans/` is `~/Developer/repos/pipes/plans`. If the session touched several tickets and it is unclear which ones
+`plans/` is `~/Developer/plans`. If the session touched several tickets and it is unclear which ones
 to cover, ask.
 
 Each ticket also has a timesheet next to its status file: `ID-<n>_timesheet.md` (older single-file tickets:
@@ -121,7 +121,7 @@ more.
 ```text
 Resume <ticket ID-<n> (<url>) | release #<pr> | <work name>>: <one line on what the work is>.
 
-Read first, in full: <repo>/CLAUDE.md, ~/Developer/repos/pipes/CLAUDE.md, then <status file, absolute path> from ## Status, then <other files the next steps need, absolute paths>.
+Read first, in full: <repo>/CLAUDE.md, ~/Developer/repos/datasource_pipelines/CLAUDE.md, then <status file, absolute path> from ## Status, then <other files the next steps need, absolute paths>.
 Worktree: <path> on branch <name>. PR: <url> (<state>).   <omit what doesn't exist>
 First: append a row to <timesheet, absolute path> with today's UTC date and the Start from clickup_get_user's current_time_utc (End empty; the next wrap-up closes and posts it).   <ticket work only>
 Before acting, check: <the one to three live facts the next step depends on, e.g. PR checks green, branch deployed on pipes-dev>.

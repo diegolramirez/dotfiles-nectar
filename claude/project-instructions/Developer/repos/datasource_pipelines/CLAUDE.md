@@ -1,33 +1,31 @@
-# Personal instructions for the Pipes checkouts (Diego Ramirez)
+# Personal instructions for datasource_pipelines (Pipes) (Diego Ramirez)
 
-Not part of any repository. Claude Code loads this file in every checkout below it, on top of the repo's own
-`CLAUDE.md`.
+Not part of any repository. Claude Code loads this file in every worktree below it, on top of the repo's own
+`CLAUDE.md`, and after `~/Developer/CLAUDE.md` (folder layout, worktrees, shared local files, where plans live).
 
-## Folder layout (`~/Developer/repos/pipes/`)
+## Folder layout (`~/Developer/repos/datasource_pipelines/`)
 
 ```text
-pipes/
-  CLAUDE.md               this file
-  datasource_pipelines/   main checkout (branch dev); owns .env and the real plans/ directory
-  ID-<n>-<slug>/          one git worktree per branch, a sibling of the main checkout
-  plans -> datasource_pipelines/plans   symlink, so every worktree reaches plans at ../plans/
+datasource_pipelines/
+  .bare/            the git repository (bare clone of git@github.com:iDerive-com/datasource_pipelines.git)
+  .shared-files/    the env file only, linked into every worktree
+  CLAUDE.md         this file
+  compose.yml       a standalone local Postgres (compose project `datasource_pipelines`), not the app stack
+  dev/              worktree on `dev`, the base branch for tickets; also keeps every other local file
+  main/             worktree on `main` (what prod runs)
+  ID-<n>-<slug>/    one worktree per ticket branch
 ```
 
-- `pipes/` itself is not a git repository. The repo is `git@github.com:iDerive-com/datasource_pipelines.git`;
-  `git -C datasource_pipelines worktree list` is the source of truth for which sibling directories are live
-  worktrees.
 - New worktrees follow `ID-<n>-<slug>` (Task 0 below). One older worktree still uses the lowercase form
   (`id-25876-s3-connector`, PR #1040 for ID-26686).
-- Remove a worktree once its PR is merged: first copy any untracked files it holds into the ticket's `plans/`
+- Remove a worktree once its PR is merged: first copy any untracked files it holds into the ticket's plan
   directory, then `git worktree remove` it and `git branch -D` its local branch.
 
-## Plans (`plans/`, gitignored)
+## Plans (`~/Developer/plans/`)
 
-Ticket plans, runbooks and their working files live in the main checkout's
-`~/Developer/repos/pipes/datasource_pipelines/plans/`, which is also reachable as `~/Developer/repos/pipes/plans/`
-(the symlink above). From a worktree, read and write plans through `../plans/` or that absolute path; don't keep
-copies inside a worktree. `plans/` is gitignored: never stage anything under it. The layout is by state, then by
-ticket:
+Ticket plans, runbooks and their working files live in `~/Developer/plans/`, outside every repository (see
+`~/Developer/CLAUDE.md`). Refer to them by that absolute path; don't keep copies inside a worktree. Never stage
+anything under a `plans/` path. The layout is by state, then by ticket:
 
 ```text
 plans/
@@ -68,17 +66,18 @@ plans/
 
   1. **Open a new worktree forked from `dev`:**
      ```bash
-     cd ~/Developer/repos/pipes/datasource_pipelines
+     cd ~/Developer/repos/datasource_pipelines
      git fetch origin
-     git worktree add -b ID-<n>-<slug> ../ID-<n>-<slug> origin/dev
-     cd ../ID-<n>-<slug>
+     git worktree add -b ID-<n>-<slug> ID-<n>-<slug> origin/dev
+     cd ID-<n>-<slug>
      ```
-  2. **Symlink `.env`** from the main checkout: `ln -s ../datasource_pipelines/.env .env`
-  3. **Create the virtual env with uv:** `uv sync --all-groups`
-  4. **Use the shared plans link**, not a per-worktree one: the plan is at `../plans/<state>/<path to the plan>`.
-     Don't create `plans/` inside the worktree or symlink individual plan files into it; those links break
-     every time a plan moves between `todo/`, `wip/` and `done/`.
-  5. **Never commit plan files.** Before every commit, run `git status --short` and confirm it lists no
+     The `post-checkout` hook links the env file from `../.shared-files/` into the new worktree; there is nothing
+     to copy or link by hand.
+  2. **Create the virtual env with uv:** `uv sync --all-groups`
+  3. **The plan stays in `~/Developer/plans/`:** the plan is at `~/Developer/plans/<state>/<path to the plan>`.
+     Don't create `plans/` inside the worktree or symlink plan files into it; those links break every time a plan
+     moves between `todo/`, `wip/` and `done/`.
+  4. **Never commit plan files.** Before every commit, run `git status --short` and confirm it lists no
      `plans/` path. Stage files by explicit path, never `git add -A` or `git add .`.
 - **Local stack run before any pipes-dev deploy.** Every plan whose change touches a run's request, download or load
   path (`connectors/`, `lambda_handler.py`, the Lambda worker, `batch_service/worker.py`) has a task that runs the

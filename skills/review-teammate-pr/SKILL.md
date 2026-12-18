@@ -53,7 +53,7 @@ gh pr view <n> -R <repo> --json number,url,state,isDraft,author,headRefName,base
   after the description was written live in the comments, and the author may only have seen the description.
 - **Links in the ticket** (specs, docs, artifacts): open them. A claude.ai artifact is read with the Artifact tool's
   `read` action.
-- **Plan (pipes):** `find ~/Developer/repos/pipes/plans -name '<TICKET>*'`. Read the Problem, Decisions, Scope and
+- **Plan (pipes):** `find ~/Developer/plans -name '<TICKET>*'`. Read the Problem, Decisions, Scope and
   Global Constraints, not only the task list.
 - **No readable intent** (no plan, a thin description, a spec link that doesn't load, an empty PR body): say so in
   the report to Diego, name what you couldn't read, and review the code on its own terms. Don't guess the intent.

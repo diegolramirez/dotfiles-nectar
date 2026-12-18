@@ -6,7 +6,7 @@ description: Use when Diego Ramirez asks what he should work on now or next, for
 # My tickets priority review
 
 Ranks Diego Ramirez's open ClickUp tickets into a work order and keeps it in one living file:
-`~/Developer/repos/pipes/plans/wip/PRIORITY_REVIEW/PRIORITY_REVIEW.md`. Each run refreshes that file. It reads
+`~/Developer/plans/wip/PRIORITY_REVIEW/PRIORITY_REVIEW.md`. Each run refreshes that file. It reads
 everything live and proposes ClickUp changes, but writes them only after Diego says go.
 
 ## Step 1: Fetch the tickets
@@ -22,9 +22,9 @@ Every fact in the file comes from one of these, read in this run:
 | Fact | Source |
 | --- | --- |
 | Status, priority, relations, description | ClickUp (Step 1; `clickup_get_task` with `include: ["description"]` for a ticket you haven't read) |
-| PR open, merged or draft; review state (run `gh` in `~/Developer/repos/pipes/datasource_pipelines`) | `gh pr list --author @me --state open`, `gh pr view <n>` |
+| PR open, merged or draft; review state (run `gh` in `~/Developer/repos/datasource_pipelines/dev`) | `gh pr list --author @me --state open`, `gh pr view <n>` |
 | Shipped to prod or only on `dev` | `gh pr list --base main --state merged --limit 5` and the release file in `plans/wip/RELEASE_*` |
-| Next step and open items | the ticket's plan: `find ~/Developer/repos/pipes/plans/todo ~/Developer/repos/pipes/plans/wip -name '<TICKET>*'`, then its unchecked `- [ ]` lines |
+| Next step and open items | the ticket's plan: `find ~/Developer/plans/todo ~/Developer/plans/wip -name '<TICKET>*'`, then its unchecked `- [ ]` lines |
 
 For git state, run `git fetch origin` (it moves only the remote refs) and compare `origin/main` with `origin/dev`.
 A local `dev` or `main` can be days behind. A file under `plans/done/` is history. Use it to see what changed, never as the current state. A plan's claim

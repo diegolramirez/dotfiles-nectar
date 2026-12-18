@@ -9,8 +9,8 @@ Turns a ClickUp ticket into its plan directory and runs the design phase: the in
 brainstorming for a feature. It ends when the design doc is agreed. Writing the implementation plan is the next
 skill, `plan-write`, and only on Diego's go.
 
-The layout and the ClickUp status rules are in `~/Developer/repos/pipes/CLAUDE.md` ("Plans", "ClickUp tickets").
-`PLANS` below is `~/Developer/repos/pipes/plans`.
+The layout and the ClickUp status rules are in `~/Developer/repos/datasource_pipelines/CLAUDE.md` ("Plans", "ClickUp tickets").
+`PLANS` below is `~/Developer/plans`.
 
 ## Step 1: Read the ticket
 
@@ -28,7 +28,7 @@ If the connector is missing or needs authorization, stop and tell Diego. Don't f
 ## Step 2: Find or create the directory
 
 ```bash
-find ~/Developer/repos/pipes/plans -maxdepth 2 -name 'ID-<n>*'
+find ~/Developer/plans -maxdepth 2 -name 'ID-<n>*'
 ```
 
 - **Something exists:** reuse it, never make a second directory.
@@ -38,7 +38,7 @@ find ~/Developer/repos/pipes/plans -maxdepth 2 -name 'ID-<n>*'
     renaming them to `_ticket.md`, `_design.md` and `_plan.md`, and do it on Diego's yes, so the other skills find
     them.
   - It sits in `todo/` and Diego says to start working on it: `mv` it to `wip/`, fix every path that points at it
-    (`grep -rn "plans/todo/ID-<n>" ~/Developer/repos/pipes/plans`), then Step 3.
+    (`grep -rn "plans/todo/ID-<n>" ~/Developer/plans`), then Step 3.
 
   Tell Diego which files you are using.
 - **Nothing exists:** create the directory with the four files below. Use `wip/` when Diego says to start working
@@ -145,7 +145,7 @@ entry: `wrap-up` posts those) unless Diego asks.
 Before designing, check what else touches the same area, and write the result under `## Status` or `## Open
 questions`:
 
-- `gh pr list --base dev --state open` in `~/Developer/repos/pipes/datasource_pipelines`, and any open PR whose
+- `gh pr list --base dev --state open` in `~/Developer/repos/datasource_pipelines/dev`, and any open PR whose
   title or files overlap the ticket. If the work should build on one of those branches, say which and ask.
 - `ls PLANS/todo PLANS/wip` for plans on the same tables, connectors or modules.
 - The other repos when the ticket mentions them (`python_scripts`, `airflow-dags`, the dbt repo): read them, don't
